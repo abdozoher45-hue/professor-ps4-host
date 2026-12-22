@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البروفيسور — PS4 Host</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #238636;
+      --accent-hover: #2ea043;
+      --secondary: #21262d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #162232 0%, var(--bg) 60%);
+      color: var(--text);
+    }
+    .card {
+      width: min(100%, 540px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(35, 134, 54, 0.18);
+      border: 1px solid rgba(46, 160, 67, 0.45);
+      color: #7ee787;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+    .meta {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+    a.btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      background: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    a.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    a.btn.secondary {
+      background: var(--secondary);
+      border-color: var(--border);
+    }
+    a.btn.secondary:hover { background: #2b313a; }
+    .tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .status {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0d1117;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">PS4 Host • FW 9.00</span>
+    <h1>البروفيسور</h1>
+    <p class="meta">
+      ديروط — ميدان أبو جبل آخر شارع التلاتين بجوار استراحة النيابة<br />
+      تواصل: 01093751925 • 01158963146
+    </p>
+
+    <div class="grid">
+      <a class="btn" href="./payloads/goldhen.bin" download>
+        <span>تشغيل / تحميل GoldHEN</span>
+        <span class="tag">payloads/goldhen.bin</span>
+      </a>
+      <a class="btn secondary" href="./payloads/ftp.bin" download>
+        <span>FTP Server</span>
+        <span class="tag">payloads/ftp.bin</span>
+      </a>
+      <a class="btn secondary" href="./payloads/binloader.bin" download>
+        <span>BinLoader</span>
+        <span class="tag">payloads/binloader.bin</span>
+      </a>
+    </div>
+
+    <div class="status" id="status">
+      تأكد من رفع ملفات الـ <code>.bin</code> داخل مجلد <code>payloads/</code> بنفس الأسماء.
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('a.btn').forEach((link) => {
+      link.addEventListener('click', () => {
+        const status = document.getElementById('status');
+        if (status) {
+          status.textContent = 'جاري طلب الملف: ' + link.getAttribute('href');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
